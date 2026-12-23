@@ -1,0 +1,75 @@
+.section { position: relative; background: #fff; color: var(--navy); padding: 90px 0 100px; overflow: hidden; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; }
+
+/* three phones */
+.visual { position: relative; width: min(100%, 470px); margin: 0 auto; }
+.stage { position: relative; width: 100%; aspect-ratio: 1 / 0.85; }
+.slot { position: absolute; }
+.center { left: 31%; width: 38%; top: 0; z-index: 3; }
+.left { left: 0; width: 34%; top: 8%; z-index: 1; }
+.right { right: 0; width: 34%; top: 8%; z-index: 2; }
+
+.phone {
+  position: relative;
+  aspect-ratio: 828 / 1792;
+  border-radius: 15% / 7%;
+  background: #07070b;
+  border: 6px solid #eef0f4;
+  box-shadow: 0 0 0 1.5px #c3c8d3;
+  overflow: hidden;
+  filter: drop-shadow(0 28px 30px rgba(10, 14, 30, 0.32));
+}
+.phone img { position: absolute; left: 3%; top: 1.5%; width: 94%; height: 97%; object-fit: cover; display: block; border-radius: 11% / 5%; user-select: none; }
+.island { position: absolute; z-index: 2; top: 1.7%; left: 50%; width: 27%; height: 2.5%; transform: translateX(-50%); border-radius: 999px; background: #000; }
+
+.left .phone { transform: perspective(1100px) rotateY(28deg); transform-origin: 100% 50%; box-shadow: 0 0 0 1.5px #c3c8d3, -4px 0 0 #dfe2e9, -8px 0 0 #c6cbd6; }
+.right .phone { transform: perspective(1100px) rotateY(-28deg); transform-origin: 0% 50%; box-shadow: 0 0 0 1.5px #c3c8d3, 4px 0 0 #dfe2e9, 8px 0 0 #c6cbd6; }
+
+/* text */
+.copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.tag {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 12px 20px;
+  border-radius: 8px 22px 0 0;
+  box-shadow: 0 12px 28px rgba(59, 91, 219, 0.35);
+}
+.h2 { margin-top: 18px; font-size: clamp(28px, 6.5vw, 38px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 14em; }
+.mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-right: 0.26em; }
+.mask:last-child { margin-right: 0; }
+.word { display: inline-block; }
+.lead { margin-top: 12px; max-width: 520px; color: #5d6785; font-size: 15.5px; line-height: 1.6; }
+
+.list { margin-top: 20px; width: 100%; display: grid; gap: 16px; }
+.item { border: 1.5px solid #e1e6f3; border-radius: 22px; background: #fff; transition: border-color 0.3s, box-shadow 0.4s, background 0.3s; }
+.itemOpen { border-color: transparent; background: linear-gradient(180deg, #f6f8fe, #fff); box-shadow: 0 24px 50px -28px rgba(6, 29, 82, 0.35); }
+.head { width: 100%; display: flex; align-items: center; gap: 14px; padding: 11px 16px; text-align: left; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.icon { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1.6px solid #121a3a; color: #121a3a; }
+.title { flex: 1; font-size: 16.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+.title small { display: block; margin-bottom: 3px; color: #8a93ad; font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; }
+.chev { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: transparent; color: var(--navy); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s, color 0.3s; }
+.itemOpen .chev { transform: rotate(180deg); }
+.bodyWrap { overflow: hidden; }
+.body { padding: 0 20px 16px 72px; color: #5d6785; font-size: 15.5px; line-height: 1.7; }
+
+@media (hover: hover) {
+  .item:not(.itemOpen):hover { border-color: var(--blue); }
+}
+
+@media (min-width: 720px) {
+  .wrap { padding: 0 32px; }
+  .section { padding: 120px 0 130px; }
+  .title { font-size: 18px; }
+}
+
+@media (min-width: 980px) {
+  .wrap { grid-template-columns: minmax(0, 470px) minmax(0, 600px); justify-content: center; gap: 80px; }
+  .visual { width: 100%; margin: 0; }
+  .list { min-height: 384px; align-content: start; }
+  .copy { padding-top: 60px; }
+}

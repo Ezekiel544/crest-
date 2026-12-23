@@ -1,0 +1,66 @@
+[
+  {
+    "id": 5,
+    "title": "Ultra One Bedroom Serviced apartment",
+    "location": "Lekki Phase 1, Lagos",
+    "price": 115000,
+    "image": "/featured/5.webp",
+    "href": "https://app.crestapp.ng/shortlets/5"
+  },
+  {
+    "id": 19,
+    "title": "Elegant 2-Bedroom Apartment for Business & Leisure",
+    "location": "Lekki Phase 1, Lagos",
+    "price": 135000,
+    "image": "/featured/19.webp",
+    "href": "https://app.crestapp.ng/shortlets/19"
+  },
+  {
+    "id": 34,
+    "title": "Experience Luxury Living in This Stunning 3-Bedroom Apartment",
+    "location": "Ikate, Lagos",
+    "price": 165000,
+    "image": "/featured/34.webp",
+    "href": "https://app.crestapp.ng/shortlets/34"
+  },
+  {
+    "id": 36,
+    "title": "Your Luxury Stay Starts Here.",
+    "location": "Lekki Phase 1, Lagos",
+    "price": 320000,
+    "image": "/featured/36.webp",
+    "href": "https://app.crestapp.ng/shortlets/36"
+  },
+  {
+    "id": 39,
+    "title": "A luxury 3-Bedroom serviced apartment at best located in the heart of Oniru Victoria Island.",
+    "location": "Victoria Island, Lagos",
+    "price": 250000,
+    "image": "/featured/39.webp",
+    "href": "https://app.crestapp.ng/shortlets/39"
+  },
+  {
+    "id": 28,
+    "title": "Your Perfect City Escape – Premium 2-Bedroom Short-Let Apartment",
+    "location": "Lekki Phase 1, Lagos",
+    "price": 165000,
+    "image": "/featured/28.webp",
+    "href": "https://app.crestapp.ng/shortlets/28"
+  },
+  {
+    "id": 37,
+    "title": "Spacious 2-Bedroom Apartment with Premium Comfort",
+    "location": "Ibeju Lekki, Lagos",
+    "price": 380000,
+    "image": "/featured/37.webp",
+    "href": "https://app.crestapp.ng/shortlets/37"
+  },
+  {
+    "id": 3,
+    "title": "Luxury One Bedroom service apartment",
+    "location": "Lekki Phase 1, Lagos",
+    "price": 115000,
+    "image": "/featured/3.webp",
+    "href": "https://app.crestapp.ng/shortlets/3"
+  }
+]

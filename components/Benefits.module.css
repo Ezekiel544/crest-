@@ -1,0 +1,141 @@
+.section {
+  position: relative;
+  background: #fff;
+  color: var(--navy);
+  padding: 90px 0 0;
+  /* no overflow:hidden here, it would break position:sticky */
+}
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; width: 100%; }
+
+.head { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.tag {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 14px 22px;
+  border-radius: 8px 22px 0 0;
+  box-shadow: 0 12px 28px rgba(59, 91, 219, 0.35);
+}
+.h2 { margin-top: 24px; max-width: 13em; font-size: clamp(34px, 8vw, 62px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; }
+.mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-right: 0.26em; }
+.mask:last-child { margin-right: 0; }
+.word { display: inline-block; }
+.lead { margin-top: 20px; max-width: 640px; color: #5d6785; font-size: 17px; line-height: 1.7; }
+
+/* ---------- pinned scroll area ---------- */
+.track { position: relative; height: 560svh; margin-top: 30px; }
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.pin {
+  display: grid;
+  grid-template-rows: minmax(0, 50fr) minmax(0, 50fr);
+  gap: 6px;
+  height: 100%;
+  padding-top: 76px;
+  padding-bottom: 22px;
+}
+
+.phonesBox { position: relative; display: grid; place-items: center; min-height: 0; container-type: size; }
+.phones { --ph: 100cqh; position: relative; z-index: 2; height: 100%; width: 100%; display: grid; place-items: center; }
+.slide { grid-area: 1 / 1; width: auto; max-width: none; object-fit: contain; }
+
+.right { position: relative; min-height: 0; display: grid; grid-template-columns: 1fr auto; align-items: stretch; gap: 14px; }
+.cards { position: relative; display: grid; align-items: center; align-self: center; min-height: 0; }
+
+/* every card sits in the same grid cell, scroll decides which one is showing */
+.card {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 24px 26px;
+  border: 1.5px solid #e1e6f3;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 30px 60px -30px rgba(6, 29, 82, 0.28);
+  will-change: transform, opacity, filter;
+}
+.copy { min-width: 0; }
+.num { display: block; margin-bottom: 8px; color: #8a93ad; font-size: 12.5px; font-weight: 700; letter-spacing: 0.16em; }
+.card h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.card p { margin-top: 10px; color: #5d6785; font-size: 15.5px; line-height: 1.6; }
+
+.icon {
+  flex: none;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: #fff; border: 1.6px solid #121a3a; color: #121a3a;
+  display: grid; place-items: center;
+}
+
+.progress { display: flex; flex-direction: column; align-items: center; align-self: center; gap: 12px; }
+.dots { display: flex; flex-direction: column; gap: 7px; }
+.dot, .dotOn { width: 8px; border-radius: 99px; transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s; }
+.dot { height: 8px; background: #d3dbf0; }
+.dotOn { height: 26px; background: var(--blue); }
+.bar { flex: none; height: 64px; width: 3px; border-radius: 3px; background: #e6ebf7; overflow: hidden; }
+.barFill { display: block; width: 100%; height: 100%; background: var(--blue); transform-origin: 50% 0; }
+
+/* reduced motion: plain list */
+.plain { margin-top: 40px; padding-bottom: 80px; display: grid; gap: 24px; }
+.plain .phonesBox { height: 320px; }
+.plainList { display: grid; gap: 16px; }
+
+@media (max-width: 719px) {
+  .card { flex-direction: row; align-items: flex-start; gap: 14px; padding: 18px 18px 20px; border-radius: 24px; }
+  .icon { width: 46px; height: 46px; }
+  .icon svg { width: 22px; height: 22px; }
+  .num { margin-bottom: 4px; font-size: 11.5px; }
+  .card h3 { font-size: 20px; }
+  .card p { margin-top: 6px; font-size: 14.5px; line-height: 1.5; }
+  .right { gap: 10px; }
+}
+
+@media (min-width: 720px) {
+  .wrap { padding: 0 32px; }
+  .section { padding-top: 120px; }
+  .card { padding: 30px 32px 32px; }
+  .card h3 { font-size: 28px; }
+  .card p { font-size: 16.5px; }
+}
+
+/* desktop: image on the left, cards on the right */
+@media (min-width: 960px) {
+  .phones { --ph: 86cqh; }
+  .pin {
+    grid-template-rows: 1fr;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+    .card { padding: 36px 40px 40px; gap: 20px; max-width: 520px; }
+  .card h3 { font-size: 32px; }
+  .icon { width: 72px; height: 72px; }
+  .plain { grid-template-columns: 1fr 1fr; align-items: center; }
+  .plain .phonesBox { height: 520px; }
+}
+
+/* short laptop screens */
+@media (min-width: 960px) and (max-height: 700px) {
+  .card { padding: 26px 30px 28px; }
+  .card h3 { font-size: 26px; }
+}
+
+@media (max-width: 380px) {
+  .card { padding: 16px 14px 18px; gap: 11px; }
+  .icon { width: 42px; height: 42px; }
+  .card h3 { font-size: 18.5px; }
+  .card p { font-size: 13.5px; }
+}

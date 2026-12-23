@@ -1,0 +1,45 @@
+.dock {
+  position: fixed;
+  right: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px) scale(0.6);
+  transition: opacity 0.4s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.5s;
+}
+.dockOn { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+.fab {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  border-radius: 24%;
+  background: linear-gradient(180deg, #62e87a 0%, #25c349 100%);
+  place-items: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: buzz 4.5s ease-in-out infinite;
+}
+.fab:hover { transform: scale(1.1); animation-play-state: paused; }
+.fab:active { transform: scale(0.95); }
+.icon { position: relative; z-index: 2; }
+
+/* a quick shake every few seconds, like a buzzing phone */
+@keyframes buzz {
+  0%, 62%, 100% { transform: rotate(0) scale(1); }
+  66% { transform: rotate(-14deg) scale(1.06); }
+  70% { transform: rotate(12deg) scale(1.06); }
+  74% { transform: rotate(-10deg) scale(1.06); }
+  78% { transform: rotate(8deg) scale(1.06); }
+  82% { transform: rotate(-5deg) scale(1.03); }
+  86% { transform: rotate(0) scale(1); }
+}
+
+@media (min-width: 720px) {
+  .dock { right: 28px; bottom: 28px; }
+  .fab { width: 54px; height: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fab { animation: none; }
+}
