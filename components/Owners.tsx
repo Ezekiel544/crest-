@@ -2,10 +2,11 @@
 
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import useMobile from "./useMobile";
 import styles from "./Owners.module.css";
 
 // Photo inside the arch. To use your own, drop it in /public and change this, e.g. "/arch.jpg"
-const PHOTO = "/crest-hand.png";
+const PHOTO = "/crest-hand.webp";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -51,11 +52,14 @@ const BADGES = [
 ];
 
 export default function Owners() {
-  const reduce = useReducedMotion();
+  const reduceMotion = useReducedMotion();
+  // on phones the sections just appear: no sliding or fading in
+  const mobile = useMobile();
+  const reduce = reduceMotion || mobile;
   const words = ["Crest,", "wherever", "you", "are"];
 
   return (
-    <section className={styles.section} id="app">
+    <section key={mobile ? "phone" : "wide"} className={styles.section} id="app">
       <motion.div
         className={styles.wrap}
         initial="hidden"
@@ -73,6 +77,10 @@ export default function Owners() {
             <div className={styles.arch}>
               <img
                 src={PHOTO}
+                width={900}
+                height={1210}
+                loading="lazy"
+                decoding="async"
                 alt="A hand holding a phone showing the Crest app on the App Store"
               />
             </div>

@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import useMobile from "./useMobile";
 import styles from "./Steps.module.css";
 
 // The three app onboarding screens shown on the phones (files live in /public).
@@ -45,18 +46,27 @@ const STEPS = [
 ];
 
 export default function Steps() {
-  const reduce = useReducedMotion();
+  const reduceMotion = useReducedMotion();
+  // on phones the sections just appear: no sliding or fading in
+  const mobile = useMobile();
+  const reduce = reduceMotion || mobile;
   const [open, setOpen] = useState(0);
+  // which step the phones are showing (stays on the last opened one if all are closed)
+  const [shown, setShown] = useState(0);
+  const pick = (v: number) => {
+    setOpen(v);
+    if (v >= 0) setShown(v);
+  };
   const words = ["Four", "simple", "steps", "to", "your", "next", "move"];
 
   return (
-    <section className={styles.section} id="how">
+    <section key={mobile ? "phone" : "wide"} className={styles.section} id="how">
       <div className={styles.wrap}>
         <motion.div
           className={styles.visual}
           initial="hidden"
           whileInView="show"
-          viewport={VIEW}
+          viewport={{ once: true, amount: 0.35 }}
         >
           <div className={styles.stage}>
             {PHONES.map((p, i) => (
@@ -70,7 +80,19 @@ export default function Steps() {
               >
                 <div className={styles.phone}>
                   <span className={styles.island} aria-hidden="true" />
-                  <img src={p.src} alt={p.alt} draggable={false} />
+                  {/* each step moves the three screens along one place; the new screen sweeps in from the right */}
+                  <AnimatePresence initial={false}>
+                    <motion.img
+                      key={PHONES[(i + shown) % PHONES.length].src}
+                      src={PHONES[(i + shown) % PHONES.length].src}
+                      alt={PHONES[(i + shown) % PHONES.length].alt}
+                      draggable={false}
+                      initial={reduceMotion ? false : { clipPath: "inset(0 0 0 100%)" }}
+                      animate={{ clipPath: "inset(0 0 0 0%)" }}
+                      exit={{ opacity: 1, transition: { duration: 0.7 } }}
+                      transition={{ duration: 0.6, ease: [0.65, 0, 0.35, 1] }}
+                    />
+                  </AnimatePresence>
                 </div>
               </motion.div>
             ))}
@@ -137,7 +159,7 @@ export default function Steps() {
                     type="button"
                     className={styles.head}
                     aria-expanded={isOpen}
-                    onClick={() => setOpen(isOpen ? -1 : i)}
+                    onClick={() => pick(isOpen ? -1 : i)}
                   >
                     <span className={styles.icon}>{s.icon}</span>
                     <span className={styles.title}>

@@ -22,6 +22,7 @@ export default function Preloader() {
       if (done) return;
       done = true;
       setLeaving(true);
+      window.dispatchEvent(new Event("crest:ready"));
       setTimeout(() => setVisible(false), FADE_MS);
     };
     const onMessage = (e: MessageEvent) => {

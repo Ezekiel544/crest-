@@ -46,7 +46,7 @@
 
 .h1 { position: relative; display: block; font-size: clamp(40px, 11vw, 64px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700; max-width: 11em; }
 .wordWrap { position: relative; display: inline-block; margin-right: 0.26em; }
-.wordMask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; }
+.wordMask { display: inline-block; vertical-align: top; padding-bottom: 0.1em; }
 .word { display: inline-block; }
 .orb { position: absolute; top: -0.12em; right: -0.32em; width: clamp(26px, 6vw, 38px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 32% 30%, #b8c7ff, var(--blue) 70%); box-shadow: 0 8px 26px rgba(59, 91, 219, 0.55); }
 

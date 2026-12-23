@@ -15,7 +15,7 @@ import styles from "./Benefits.module.css";
 // The two-phones picture. It lives in /public/phones.png
 // share of each picture's height that the phone itself fills (measured), so all six phones show at one size
 const PHONE_K = [0.862, 0.851, 0.895, 0.867, 0.893, 0.916];
-const PHONES = ["/phones-4.png", "/phones-6.png", "/phones-2.png", "/phones-3.png", "/phones-5.png", "/phones-1.png"];
+const PHONES = ["/phones-4.webp", "/phones-6.webp", "/phones-2.webp", "/phones-3.webp", "/phones-5.webp", "/phones-1.webp"];
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const VIEW = { once: false, amount: 0.5 } as const;
@@ -166,6 +166,15 @@ function Phones({ active = 0 }: { active?: number }) {
   const reduce = useReducedMotion();
   const prev = useRef(active);
   const dir = active >= prev.current ? 1 : -1;
+  // fetch every phone picture up front, so none of them pops in while scrolling
+  useEffect(() => {
+    PHONES.forEach((src) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+    });
+  }, []);
+
   useEffect(() => {
     prev.current = active;
   }, [active]);

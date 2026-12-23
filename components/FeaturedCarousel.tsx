@@ -31,6 +31,29 @@ const ALIASES: Record<string, string> = {
   ik: "ikeja",
 };
 
+// the price counts up when its card comes to the middle
+function Price({ value, active, still }: { value: number; active: boolean; still: boolean }) {
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    if (still || !active) {
+      setShown(value);
+      return;
+    }
+    let raf = 0;
+    const start = performance.now();
+    const from = value * 0.55;
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - start) / 900);
+      const e = 1 - Math.pow(1 - k, 3);
+      setShown(Math.round(from + (value - from) * e));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, value, still]);
+  return <>{naira(shown)}</>;
+}
+
 export default function FeaturedCarousel({ items: all }: { items: FeaturedItem[] }) {
   const reduce = useReducedMotion();
   const track = useRef<HTMLDivElement>(null);
@@ -224,7 +247,7 @@ export default function FeaturedCarousel({ items: all }: { items: FeaturedItem[]
             </div>
             <div className={styles.body}>
               <div className={styles.price}>
-                {naira(it.price)}
+                <Price value={it.price} active={i === active} still={!!reduce} />
                 <small> / night</small>
               </div>
               <h3 className={styles.title}>{it.title}</h3>

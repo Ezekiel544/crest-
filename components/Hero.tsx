@@ -8,7 +8,7 @@ import { BADGES } from "./badges";
 const LOGO =
   "https://crestapp.ng/wp-content/uploads/2026/02/cropped-cropped-cropped-Group_1171275971-removebg-preview.webp";
 // Swap this for a property photo any time (put it in /public and use "/your-photo.jpg").
-const HERO_IMAGE = "/hero-app.jpg";
+const HERO_IMAGE = "/hero-app.webp";
 const APP = "https://app.crestapp.ng";
 
 const NAV = [
@@ -24,6 +24,17 @@ const NAV = [
 export default function Hero() {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
+  // the heading and the rest of the hero start once the loading animation has gone
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const on = () => setReady(true);
+    window.addEventListener("crest:ready", on);
+    const t = window.setTimeout(on, 22000);
+    return () => {
+      window.removeEventListener("crest:ready", on);
+      window.clearTimeout(t);
+    };
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -42,7 +53,8 @@ export default function Hero() {
       const el = document.querySelector(href);
       if (!el) return;
       const top = el.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top, behavior: "smooth" });
+      if (window.__lenis) window.__lenis.scrollTo(top, { duration: 1.2 });
+      else window.scrollTo({ top, behavior: "smooth" });
     }, 60);
   };
 
@@ -52,7 +64,11 @@ export default function Hero() {
     const q = String(new FormData(e.currentTarget).get("q") ?? "").trim();
     window.dispatchEvent(new CustomEvent("crest:search", { detail: { q } }));
     const el = document.querySelector("#listings");
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      if (window.__lenis) window.__lenis.scrollTo(top, { duration: 1.2 });
+      else window.scrollTo({ top, behavior: "smooth" });
+    }
   };
 
   const rise = (delay = 0) =>
@@ -60,7 +76,7 @@ export default function Hero() {
       ? {}
       : {
           initial: { opacity: 0, y: 22 },
-          animate: { opacity: 1, y: 0 },
+          animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 },
           transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
         };
 
@@ -112,21 +128,30 @@ export default function Hero() {
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h1 className={styles.h1} aria-label={words.join(" ")}>
-            {words.map((w, i) => (
-              <span className={styles.wordWrap} key={w} aria-hidden="true">
-                <span className={styles.wordMask}>
-                  <motion.span
-                    className={styles.word}
-                    initial={reduce ? false : { y: "110%" }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    {w}
-                  </motion.span>
+            {(() => {
+              let n = 0;
+              return words.map((w) => (
+                <span className={styles.wordWrap} key={w} aria-hidden="true">
+                  <span className={styles.wordMask}>
+                    {w.split("").map((ch, k) => {
+                      const idx = n++;
+                      return (
+                        <motion.span
+                          key={k}
+                          className={styles.word}
+                          initial={reduce ? false : { opacity: 0, filter: "blur(10px)" }}
+                          animate={ready || reduce ? { opacity: 1, filter: "blur(0px)" } : { opacity: 0, filter: "blur(10px)" }}
+                          transition={{ duration: 0.45, delay: ready ? 0.05 + idx * 0.035 : 0, ease: "easeOut" }}
+                        >
+                          {ch}
+                        </motion.span>
+                      );
+                    })}
+                  </span>
+                  {" "}
                 </span>
-                {" "}
-              </span>
-            ))}
+              ));
+            })()}
           </h1>
 
           <motion.p className={styles.sub} {...rise(0.55)}>
@@ -162,7 +187,7 @@ export default function Hero() {
         >
           <div className={styles.arch}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={HERO_IMAGE} alt="The Crest app" />
+            <img src={HERO_IMAGE} alt="The Crest app" width={700} height={938} fetchPriority="high" decoding="async" />
           </div>
         </motion.div>
       </div>
