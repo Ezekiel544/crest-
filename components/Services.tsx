@@ -12,28 +12,29 @@ const ITEMS = [
   {
     n: "02",
     title: "Direct Connections",
-    text: "Message landlords and shortlet owners straight from the app, without layers of middlemen in between.",
+    text: "Message landlords, shortlet owners, developers and property owners directly.",
   },
   {
     n: "03",
     title: "Verified Listings",
     text: "Listings and owners go through checks, so you can browse homes and rentals with more confidence.",
   },
-  {
-    n: "04",
-    title: "Secure Payments",
-    text: "Pay safely inside the app through trusted payment partners, and keep a clear record of every payment.",
-  },
-  {
-    n: "05",
-    title: "Clear Records",
-    text: "Offers, bookings and payments all stay in one place that you can look back on whenever you need to.",
-  },
-  {
-    n: "06",
-    title: "Compliance Checks",
-    text: "Crest is built to meet Nigerian data-protection rules, so your personal information is handled with care.",
-  },
+  // Hidden for now. Remove the "//" at the start of these lines to bring them back.
+  // {
+  //   n: "04",
+  //   title: "Secure Payments",
+  //   text: "Pay safely inside the app through trusted payment partners, and keep a clear record of every payment.",
+  // },
+  // {
+  //   n: "05",
+  //   title: "Clear Records",
+  //   text: "Offers, bookings and payments all stay in one place that you can look back on whenever you need to.",
+  // },
+  // {
+  //   n: "06",
+  //   title: "Compliance Checks",
+  //   text: "Crest is built to meet Nigerian data-protection rules, so your personal information is handled with care.",
+  // },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;

@@ -12,6 +12,20 @@ export type FeaturedItem = {
   price: number;
   image: string;
   href: string;
+  per?: string; // "night" for shortlets, "year" for rent, empty for sale
+};
+
+type Tab = "sale" | "rent" | "shortlet";
+const TABS: { id: Tab; label: string }[] = [
+  { id: "sale", label: "For sale" },
+  // Hidden until there are active rent listings. Remove the "//" to bring the tab back.
+  // { id: "rent", label: "For rent" },
+  { id: "shortlet", label: "Shortlets" },
+];
+const COPY: Record<Tab, { noun: string; nouns: string; sub: string }> = {
+  sale: { noun: "property for sale", nouns: "properties for sale", sub: "The newest properties for sale on Crest, listed by their owners. Open one to see the photos and details." },
+  rent: { noun: "home for rent", nouns: "homes for rent", sub: "The newest homes for rent on Crest, listed by their owners. Open one to see the photos and details." },
+  shortlet: { noun: "shortlet", nouns: "shortlets", sub: "Real apartments listed by owners on Crest. Open one to see all the photos and book." },
 };
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -54,12 +68,38 @@ function Price({ value, active, still }: { value: number; active: boolean; still
   return <>{naira(shown)}</>;
 }
 
-export default function FeaturedCarousel({ items: all }: { items: FeaturedItem[] }) {
+export default function FeaturedCarousel({ items: shortlets }: { items: FeaturedItem[] }) {
   const reduce = useReducedMotion();
   const track = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLAnchorElement | null)[]>([]);
   const [active, setActive] = useState(0);
   const [query, setQuery] = useState("");
+  const [tab, setTab] = useState<Tab>("sale");
+  const [lists, setLists] = useState<{ sale: FeaturedItem[] | null; rent: FeaturedItem[] | null }>({ sale: null, rent: null });
+  const picked = useRef(false); // the visitor chose a tab themselves
+
+  // the newest properties for sale and for rent
+  useEffect(() => {
+    let live = true;
+    const load = (type: "sale" | "rent") =>
+      fetch(`/api/listings?type=${type}`)
+        .then((r) => r.json())
+        .then((d: { ok: boolean; items: FeaturedItem[] }) => (d.ok ? d.items : []))
+        .catch(() => [] as FeaturedItem[]);
+    // rent is hidden for now (see TABS), so only the sale list is asked for
+    Promise.all([load("sale"), Promise.resolve([] as FeaturedItem[])]).then(([sale, rent]) => {
+      if (!live) return;
+      setLists({ sale, rent });
+      // start on the first tab that has something to show
+      if (!picked.current) setTab(sale.length ? "sale" : rent.length ? "rent" : "shortlet");
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  const all = tab === "shortlet" ? shortlets : lists[tab] ?? [];
+  const copy = COPY[tab];
   const [found, setFound] = useState<FeaturedItem[] | null>(null); // results from all of Crest's shortlets
   const [searching, setSearching] = useState(false);
 
@@ -88,7 +128,8 @@ export default function FeaturedCarousel({ items: all }: { items: FeaturedItem[]
     }
     let live = true;
     setSearching(true);
-    fetch(`/api/shortlets?q=${encodeURIComponent(searchWords.join(" "))}`)
+    const base = tab === "shortlet" ? "/api/shortlets?" : `/api/listings?type=${tab}&`;
+    fetch(`${base}q=${encodeURIComponent(searchWords.join(" "))}`)
       .then((r) => r.json())
       .then((d: { ok: boolean; items: FeaturedItem[] }) => {
         if (live) setFound(d.ok ? d.items : null);
@@ -98,7 +139,7 @@ export default function FeaturedCarousel({ items: all }: { items: FeaturedItem[]
     return () => {
       live = false;
     };
-  }, [query, searchWords]);
+  }, [query, searchWords, tab]);
 
   const matches = useMemo(() => {
     if (found !== null) return found;
@@ -145,7 +186,7 @@ export default function FeaturedCarousel({ items: all }: { items: FeaturedItem[]
       el.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [items.length, query, update]);
+  }, [items.length, query, tab, update]);
 
   const go = (dir: 1 | -1) => {
     const next = Math.max(0, Math.min(items.length - 1, active + dir));
@@ -176,9 +217,26 @@ export default function FeaturedCarousel({ items: all }: { items: FeaturedItem[]
               viewport={VIEW}
               transition={{ duration: 0.9, delay: 0.1, ease }}
             >
-              Popular shortlets<span>.</span>
+              Latest on Crest<span>.</span>
             </motion.h2>
-            <p className={styles.sub}>Real apartments listed by owners on Crest. Open one to see all the photos and book.</p>
+            <p className={styles.sub}>{copy.sub}</p>
+            <div className={styles.tabs} role="tablist" aria-label="Type of listing">
+              {TABS.map((x) => (
+                <button
+                  key={x.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === x.id}
+                  className={tab === x.id ? styles.tabOn : ""}
+                  onClick={() => {
+                    picked.current = true;
+                    setTab(x.id);
+                  }}
+                >
+                  {x.label}
+                </button>
+              ))}
+            </div>
           </div>
           <div className={styles.arrows}>
             <button onClick={() => go(-1)} disabled={active === 0} aria-label="Previous">
@@ -195,24 +253,30 @@ export default function FeaturedCarousel({ items: all }: { items: FeaturedItem[]
         <div className={styles.wrap}>
           <p className={styles.notice}>
             {searching ? (
-              <>Searching all shortlets for &ldquo;{query}&rdquo;&hellip;</>
+              <>Searching all {copy.nouns} for &ldquo;{query}&rdquo;&hellip;</>
             ) : noMatch && found !== null ? (
               <>
-                We could not find any shortlet in &ldquo;{query}&rdquo; right now. Here are some of our popular ones.{" "}
+                We could not find any {copy.noun} in &ldquo;{query}&rdquo; right now. Here are some of the latest ones.{" "}
                 <button type="button" onClick={() => setQuery("")}>Clear search</button>
               </>
             ) : noMatch ? (
               <>
-                None of the shortlets shown here are in &ldquo;{query}&rdquo;. These are only a few of our listings.{" "}
-                <a href={`${APP}/search?q=${encodeURIComponent(query)}`} target="_blank" rel="noopener noreferrer">Search all shortlets in the app</a>
+                None of the {copy.nouns} shown here are in &ldquo;{query}&rdquo;. These are only a few of our listings.{" "}
+                <a href={`${APP}/search?q=${encodeURIComponent(query)}`} target="_blank" rel="noopener noreferrer">Search all listings in the app</a>
               </>
             ) : (
               <>
-                Showing {matches.length} {matches.length === 1 ? "shortlet" : "shortlets"} for &ldquo;{query}&rdquo;.{" "}
+                Showing {matches.length} {matches.length === 1 ? copy.noun : copy.nouns} for &ldquo;{query}&rdquo;.{" "}
                 <button type="button" onClick={() => setQuery("")}>Show all</button>
               </>
             )}
           </p>
+        </div>
+      )}
+
+      {items.length === 0 && (
+        <div className={styles.wrap}>
+          <p className={styles.notice}>Nothing is listed here yet. Please check back soon, or try another tab.</p>
         </div>
       )}
 
@@ -231,7 +295,7 @@ export default function FeaturedCarousel({ items: all }: { items: FeaturedItem[]
             ref={(el) => { cards.current[i] = el; }}
             href={it.href}
             className={`${styles.card} ${i === active ? styles.cardActive : ""}`}
-            aria-label={`${it.title}, ${it.location}, ${naira(it.price)} per night`}
+            aria-label={`${it.title}, ${it.location}, ${naira(it.price)}${it.per === "year" ? " per year" : it.per === "" ? "" : " per night"}`}
           >
             <div className={styles.photo}>
               <Image
@@ -248,7 +312,7 @@ export default function FeaturedCarousel({ items: all }: { items: FeaturedItem[]
             <div className={styles.body}>
               <div className={styles.price}>
                 <Price value={it.price} active={i === active} still={!!reduce} />
-                <small> / night</small>
+                {(it.per ?? (tab === "shortlet" ? "night" : "")) && <small> / {it.per ?? "night"}</small>}
               </div>
               <h3 className={styles.title}>{it.title}</h3>
               <p className={styles.loc}>

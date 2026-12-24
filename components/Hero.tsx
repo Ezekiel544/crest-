@@ -8,7 +8,7 @@ import { BADGES } from "./badges";
 const LOGO =
   "https://crestapp.ng/wp-content/uploads/2026/02/cropped-cropped-cropped-Group_1171275971-removebg-preview.webp";
 // Swap this for a property photo any time (put it in /public and use "/your-photo.jpg").
-const HERO_IMAGE = "/hero-app.webp";
+const HERO_IMAGE = "/hero-home-3.webp"; // the app's Home screen
 const APP = "https://app.crestapp.ng";
 
 const NAV = [
@@ -186,8 +186,11 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className={styles.arch}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={HERO_IMAGE} alt="The Crest app" width={700} height={938} fetchPriority="high" decoding="async" />
+            <div className={styles.device}>
+              <span className={styles.island} aria-hidden="true" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={HERO_IMAGE} alt="The Crest app Home screen: search, shortlets, saved homes and the latest listings" width={700} height={1515} fetchPriority="high" decoding="async" />
+            </div>
           </div>
         </motion.div>
       </div>

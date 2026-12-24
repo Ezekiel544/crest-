@@ -2,22 +2,20 @@ import styles from "./Marquee.module.css";
 import MarqueeHeader from "./MarqueeHeader";
 
 const ROW_ONE = [
-  "No Hidden Fees",
-  "Verified Listings",
-  "Direct Connections",
-  "Secure Payments",
-  "Clear Records",
-  "Compliance Checks",
+  "Renters",
+  "Landlords",
+  "Shortlet owners",
+  "Buyers",
+  "Sellers",
+  "Developers",
 ];
 
 const ROW_TWO = [
-  "Rent",
-  "Buy",
-  "Book a shortlet",
-  "List your property",
-  "Message owners",
-  "Lagos and beyond",
-  "Pay in the app",
+  "Lekki",
+  "Victoria Island",
+  "Ikate",
+  "Ibeju Lekki",
+  "Lagos and nationwide",
 ];
 
 function Star() {

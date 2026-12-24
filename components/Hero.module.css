@@ -128,3 +128,23 @@
   .badges { margin-top: 16px; }
   .visual { --w: min(calc((100vw - 40px) * 0.86), 330px); margin-top: 22px; }
 }
+
+/* the phone showing the app's Home screen; on phones it is cut cleanly at the bottom, on desktop the whole phone shows */
+.arch { aspect-ratio: 1 / 1.12; border-radius: 0; background: none; outline: 0; box-shadow: none; overflow: hidden; }
+.device { position: relative; width: 100%; aspect-ratio: 828 / 1792; border-radius: 15% / 7%; background: #07070b; border: 6px solid #eef0f4; box-shadow: 0 0 0 1.5px #c3c8d3, 0 36px 50px -22px rgba(6, 29, 82, 0.55); overflow: hidden; }
+.device img { position: absolute; left: 3%; top: 1.5%; width: 94%; height: 97%; max-width: none; object-fit: cover; object-position: 50% 0; display: block; border-radius: 11% / 5%; user-select: none; }
+.island { position: absolute; z-index: 2; top: 1.7%; left: 50%; width: 27%; height: 2.5%; transform: translateX(-50%); border-radius: 999px; background: #000; }
+/* phones and tablets: the whole phone, nothing hidden */
+@media (max-width: 979px) {
+  .arch { aspect-ratio: auto; overflow: visible; }
+}
+@media (max-width: 719px) {
+  .visual { --w: min(calc((100vw - 40px) * 0.78), 300px); margin-bottom: calc(var(--w) * -0.42); }
+}
+@media (min-width: 720px) and (max-width: 979px) {
+  .visual { --w: 300px; margin-bottom: calc(var(--w) * -0.42); }
+}
+@media (min-width: 980px) {
+  .arch { aspect-ratio: auto; height: 100%; width: 100%; margin: 0; overflow: visible; display: flex; justify-content: center; }
+  .device { height: 100%; width: auto; aspect-ratio: 828 / 1792; flex: none; }
+}

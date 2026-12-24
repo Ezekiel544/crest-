@@ -108,3 +108,12 @@
 /* line shown after someone searches from the hero */
 .notice { margin: 4px 0 18px; padding: 12px 16px; border-radius: 12px; background: #eef1f8; color: var(--navy); font-size: 14.5px; line-height: 1.5; }
 .notice a, .notice button { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; font: inherit; font-weight: 600; cursor: pointer; }
+
+/* For sale / For rent / Shortlets */
+.tabs { margin-top: 22px; display: inline-flex; gap: 4px; padding: 4px; border: 1.5px solid #e1e6f3; border-radius: 999px; background: #fff; max-width: 100%; }
+.tabs button { border: 0; background: transparent; color: var(--navy); font: inherit; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background 0.3s, color 0.3s; }
+.tabs button:hover:not(.tabOn) { background: var(--tint); }
+.tabs .tabOn { background: var(--blue); color: #fff; }
+@media (max-width: 420px) {
+  .tabs button { padding: 9px 13px; font-size: 13px; }
+}

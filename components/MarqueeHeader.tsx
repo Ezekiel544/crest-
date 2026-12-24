@@ -19,7 +19,7 @@ export default function MarqueeHeader() {
         viewport={VIEW}
         transition={{ duration: 0.8, ease }}
       >
-        Our promise
+        What you get
       </motion.span>
 
       <motion.h2
